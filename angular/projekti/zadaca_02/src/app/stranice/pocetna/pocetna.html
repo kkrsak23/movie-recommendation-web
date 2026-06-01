@@ -1,0 +1,25 @@
+<header>Početna</header>
+
+<main>
+  <h2>Javne kolekcije</h2>
+
+  <p *ngIf="greska">{{ greska }}</p>
+
+  <ul>
+    <li *ngFor="let k of kolekcije">
+      <a [routerLink]="['/kolekcija', k.id_kolekcija]">
+        <strong>{{ k.naziv }}</strong>
+      </a>
+
+      <p>{{ k.opis || '' }}</p>
+
+      <img
+        *ngIf="k.istaknuta_slika"
+        [src]="k.istaknuta_slika"
+        style="max-width: 120px"
+      />
+    </li>
+  </ul>
+</main>
+
+<footer></footer>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+    <meta charset="UTF-8">
+    <title>Dokumentacija</title>
+    <link href="/css/kkrsak23.css" rel="stylesheet" type="text/css" />
+    <script src="/js/funkcije.js" defer></script>
+</head>
+
+<body>
+    <nav id="navigacija"></nav>
+
+    <header>
+        <h2>Dokumentacija</h2>
+        <p>Autor: <strong>Karlo Kršak</strong></p>
+        <p>Email: <a href="mailto:kkrsak23@student.foi.hr">kkrsak23@student.foi.hr</a></p>
+        <img src="/dokumentacija/profilna.jpg" alt="Profilna" style="width:150px; border-radius:50%; margin-top:10px;">
+    </header>
+
+    <section id="era-model">
+        <h2>ERA Model</h2>
+        <p>Klikom na sliku otvara se puna verzija:</p>
+        <a href="/dokumentacija/ERA.png">
+            <img src="/dokumentacija/ERA.png" alt="ERA Model" style="width:350px; border-radius:8px;">
+        </a>
+    </section>
+
+    <section id="servis-specifikacija">
+        <h2>Specifikacija Implementacije Servisa</h2>
+        <p>Detaljna tablica API putanja implementiranih u aplikaciji.</p>
+
+        <h3>/api/tmdb – TMDB servis</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Metoda</th><th>Putanja</th><th>Pristup</th>
+                    <th>Opis</th><th>Tijelo zahtjeva</th>
+                    <th>Pozitivan odgovor</th><th>Negativan odgovor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>GET</td><td>/api/tmdb/zanr</td><td>Korisnik+</td>
+                    <td>Dohvat žanrova sa TMDB-a</td><td>—</td>
+                    <td>200 {"genres":[...]}</td>
+                    <td>401, 500</td>
+                </tr>
+                <tr>
+                    <td>GET</td><td>/api/tmdb/filmovi?stranica=&trazi=</td><td>Korisnik+</td>
+                    <td>Pretraživanje filmova</td><td>—</td>
+                    <td>200 {"page":1,"results":[...]}</td>
+                    <td>401</td>
+                </tr>
+                <tr>
+                    <td>GET</td><td>/api/tmdb/nasumceFilm</td><td>Korisnik+</td>
+                    <td>Dohvat nasumičnog filma</td><td>—</td>
+                    <td>200 {film}</td><td>500</td>
+                </tr>
+                <tr>
+                    <td>POST</td><td>/api/tmdb/dodaj-u-kolekciju</td><td>Korisnik+</td>
+                    <td>Dodavanje filma u kolekciju</td>
+                    <td>{"idKolekcije":1,"film":{...}}</td>
+                    <td>201 {"status":"uspjeh"}</td>
+                    <td>400, 401</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>/api/korisnici – Korisnički servis</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Metoda</th><th>Putanja</th><th>Pristup</th>
+                    <th>Opis</th><th>Tijelo zahtjeva</th>
+                    <th>Pozitivan odgovor</th><th>Negativan odgovor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>GET</td><td>/api/korisnici</td><td>Admin</td>
+                    <td>Dohvat svih korisnika</td><td>—</td>
+                    <td>200 [{korisnici}]</td><td>403</td>
+                </tr>
+                <tr>
+                    <td>POST</td><td>/api/korisnici</td><td>Gost</td>
+                    <td>Registracija korisnika</td>
+                    <td>{"ime":"...","email":"..."}</td>
+                    <td>201 {"status":"uspjeh"}</td><td>400</td>
+                </tr>
+                <tr>
+                    <td>POST</td><td>/api/korisnici/:korime/prijava</td><td>Gost</td>
+                    <td>Prijava korisnika</td><td>{"lozinka":"..."}</td>
+                    <td>200 {korime, uloga}</td><td>400, 404</td>
+                </tr>
+                <tr>
+                    <td>GET</td><td>/api/korisnici/trenutni</td><td>Korisnik+</td>
+                    <td>Dohvat session korisnika</td><td>—</td>
+                    <td>200 {korisnik}</td><td>401</td>
+                </tr>
+                <tr>
+                    <td>PUT</td><td>/api/korisnici/:korime/blokiraj</td><td>Admin</td>
+                    <td>Blokiranje korisnika</td><td>—</td>
+                    <td>201 {"status":"uspjeh"}</td><td>403</td>
+                </tr>
+                <tr>
+                    <td>PUT</td><td>/api/korisnici/:korime/uloga</td><td>Admin</td>
+                    <td>Promjena korisničke uloge</td>
+                    <td>{"uloga":0–3}</td>
+                    <td>201 {"status":"uspjeh"}</td><td>400</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>/api/kolekcije – Kolekcije</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th>Metoda</th><th>Putanja</th><th>Pristup</th>
+                    <th>Opis</th><th>Tijelo zahtjeva</th>
+                    <th>Pozitivan odgovor</th><th>Negativan odgovor</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>GET</td><td>/api/gost/kolekcije</td><td>Gost</td>
+                    <td>Dohvat javnih kolekcija</td><td>—</td>
+                    <td>200 [{kolekcije}]</td><td>—</td>
+                </tr>
+                <tr>
+                    <td>POST</td><td>/api/kolekcije</td><td>Korisnik</td>
+                    <td>Kreiranje kolekcije</td>
+                    <td>{"naziv":"...","opis":"..."}</td>
+                    <td>201 {"status":"uspjeh"}</td><td>400</td>
+                </tr>
+                <tr>
+                    <td>GET</td><td>/api/kolekcije/:id</td><td>Korisnik+</td>
+                    <td>Dohvat jedne kolekcije</td><td>—</td>
+                    <td>200 {kolekcija}</td><td>404</td>
+                </tr>
+                <tr>
+                    <td>GET</td><td>/api/kolekcije/:id/sadrzaj</td><td>Korisnik+</td>
+                    <td>Dohvat privatnog sadržaja</td><td>—</td>
+                    <td>200 [{sadrzaj}]</td><td>403</td>
+                </tr>
+                <tr>
+                    <td>GET</td><td>/api/gost/kolekcije/:id/sadrzaj</td><td>Gost</td>
+                    <td>Dohvat javnog sadržaja</td><td>—</td>
+                    <td>200 [{sadrzaj}]</td><td>404</td>
+                </tr>
+                <tr>
+                    <td>PUT</td><td>/api/kolekcije/:id/javnost</td><td>Korisnik+</td>
+                    <td>Promjena javnosti kolekcije</td>
+                    <td>{"javna":true/false}</td>
+                    <td>201 {"status":"uspjeh"}</td><td>403</td>
+                </tr>
+                <tr>
+                    <td>PUT</td><td>/api/kolekcije/:id/istaknuta-slika</td><td>Korisnik+</td>
+                    <td>Postavljanje istaknute slike</td>
+                    <td>{"url":"..."}</td>
+                    <td>201 {"status":"uspjeh"}</td><td>400</td>
+                </tr>
+                <tr>
+                    <td>DELETE</td><td>/api/kolekcije/:id/sadrzaj/:idSadrzaja</td><td>Korisnik+</td>
+                    <td>Brisanje sadržaja</td><td>—</td>
+                    <td>201 {"status":"uspjeh"}</td><td>403</td>
+                </tr>
+                <tr>
+                    <td>PUT</td><td>/api/kolekcije/:id/sadrzaj/:idSadrzaja/javnost</td><td>Korisnik+</td>
+                    <td>Mijenjanje vidljivosti sadržaja</td>
+                    <td>{"javan":true/false}</td>
+                    <td>201 {"status":"uspjeh"}</td><td>403</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="tablica1">
+        <h2>Tablica 1: Pregled Funkcionalnosti</h2>
+        <table>
+            <thead>
+                <tr><th>Uloga</th><th>Funkcionalnost</th><th>Status</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Gost</td><td>Vidi javne kolekcije</td><td>Odrađeno</td></tr>
+                <tr><td>Gost</td><td>Vidi javni sadržaj</td><td>Odrađeno</td></tr>
+                <tr><td>Gost</td><td>Prijava/odjava</td><td>Odrađeno</td></tr>
+                <tr><td>Gost</td><td>Blokiranje nakon 3 pogrešne lozinke</td><td>Odrađeno</td></tr>
+                <tr><td>Gost</td><td>Registracija</td><td>Odrađeno</td></tr>
+                <tr><td>Korisnik</td><td>Pregled vlastitih kolekcija</td><td>Odrađeno</td></tr>
+                <tr><td>Korisnik</td><td>Pregled sadržaja kolekcije</td><td>Odrađeno</td></tr>
+                <tr><td>Korisnik</td><td>Promjena javnosti i slike kolekcije</td><td>Odrađeno</td></tr>
+                <tr><td>Korisnik</td><td>Dodavanje i brisanje sadržaja</td><td>Odrađeno</td></tr>
+                <tr><td>Korisnik</td><td>Vidljivost sadržaja</td><td>Djelomično</td></tr>
+                <tr><td>Korisnik</td><td>Pretraživanje TMDB sadržaja</td><td>Odrađeno</td></tr>
+                <tr><td>Korisnik</td><td>Dodavanje TMDB zapisa u kolekcije</td><td>Odrađeno</td></tr>
+                <tr><td>Korisnik</td><td>Upload vlastitog sadržaja</td><td>Nije implementirano</td></tr>
+                <tr><td>Moderator</td><td>Kreira kolekcije</td><td>Odrađeno</td></tr>
+                <tr><td>Moderator</td><td>Dodjeljuje korisnike u kolekciju</td><td>Odrađeno</td></tr>
+                <tr><td>Admin</td><td>Vidi sve korisnike</td><td>Odrađeno</td></tr>
+                <tr><td>Admin</td><td>Blokira/odblokira korisnike</td><td>Odrađeno</td></tr>
+                <tr><td>Admin</td><td>Mijenja uloge korisnika</td><td>Odrađeno</td></tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section id="dodatne-informacije">
+        <h2>Dodatne Informacije</h2>
+        <textarea rows="6" cols="60">Nije implementirano straničenje, ERA ima više istih zapisa u multimedijskom sadržaju. Radi dobro ali bi bilo bolje da je drugačije realizirano
+        </textarea>
+    </section>
+
+    <footer>
+        <p>© 2025.</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<nav class="topnav">
+  <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+    Početna
+  </a>
+
+  <ng-container *ngIf="!jeUlogiran; else ulogiranNav">
+    <a routerLink="/prijava" routerLinkActive="active">Prijava</a>
+    <a routerLink="/registracija" routerLinkActive="active">Registracija</a>
+    <a routerLink="/dokumentacija" routerLinkActive="active">Dokumentacija</a>
+  </ng-container>
+
+  <ng-template #ulogiranNav>
+    <a routerLink="/filmovi-pretrazivanje" routerLinkActive="active">
+      Pretraživanje filmova
+    </a>
+
+    <a routerLink="/javni-sadrzaj" routerLinkActive="active">
+      Javni sadržaj
+    </a>
+
+    <a routerLink="/korisnik" routerLinkActive="active">Moje kolekcije</a>
+
+    <a *ngIf="jeModerator" routerLink="/moderator" routerLinkActive="active">
+      Upravljanje kolekcijama
+    </a>
+
+    <a *ngIf="jeAdmin" routerLink="/admin" routerLinkActive="active">
+      Admin panel
+    </a>
+
+    <a routerLink="/dokumentacija" routerLinkActive="active">Dokumentacija</a>
+
+    <span class="sep"></span>
+
+    <button type="button" class="btn-link" (click)="odjava()">Odjava</button>
+  </ng-template>
+</nav>

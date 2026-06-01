@@ -1,0 +1,20 @@
+<header>Moje kolekcije</header>
+
+<main>
+  <div *ngIf="ucitavanje">Učitavam tvoje kolekcije...</div>
+  <p *ngIf="!ucitavanje && poruka">{{ poruka }}</p>
+
+  <ul class="lista-kolekcija" *ngIf="!ucitavanje && !poruka">
+    <li class="kolekcija" *ngFor="let k of kolekcije">
+      <a [routerLink]="['/korisnik-kolekcija', k.id_kolekcija]">
+        <img *ngIf="k.istaknuta_slika" [src]="k.istaknuta_slika" width="120" /><br />
+        <h3>{{ k.naziv }}</h3>
+      </a>
+
+      <p *ngIf="k.opis">{{ k.opis }}</p>
+      <p *ngIf="k.datum_kreiranja">Kreirana: {{ k.datum_kreiranja }}</p>
+    </li>
+  </ul>
+</main>
+
+<footer></footer>

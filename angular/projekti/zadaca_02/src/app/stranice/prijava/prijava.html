@@ -1,0 +1,30 @@
+<header>Prijava</header>
+
+<main>
+  <div class="poruka" *ngIf="poruka">{{ poruka }}</div>
+
+  <form (submit)="prijava($event)">
+    <label>Korisničko ime</label>
+    <input type="text" [(ngModel)]="korime" name="korime" />
+
+    <label>Lozinka</label>
+    <input type="password" [(ngModel)]="lozinka" name="lozinka" />
+
+    <input type="submit" value="Šalji" />
+  </form>
+
+  <p>
+    Prvi korisnik: <strong>obican</strong> / <strong>rwa</strong>
+    (<em>registrirani korisnik</em>)
+  </p>
+
+  <p>
+    Drugi korisnik: <strong>moderator</strong> / <strong>rwa</strong>
+    (<em>moderator</em>)
+  </p>
+
+  <p>
+    Treći korisnik: <strong>admin</strong> / <strong>rwa</strong>
+    (<em>administrator</em>)
+  </p>
+</main>

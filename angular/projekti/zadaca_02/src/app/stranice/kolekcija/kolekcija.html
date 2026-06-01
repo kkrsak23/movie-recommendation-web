@@ -1,0 +1,60 @@
+<header>Kolekcija</header>
+
+<main id="prikaz">
+  <div *ngIf="ucitavanje">Učitavanje kolekcije...</div>
+
+  <div *ngIf="!ucitavanje && poruka" id="poruka">
+    {{ poruka }}
+  </div>
+
+  <ng-container *ngIf="!ucitavanje && kolekcija">
+    <h2>{{ kolekcija.naziv }}</h2>
+
+    <p *ngIf="kolekcija.opis">{{ kolekcija.opis }}</p>
+
+    <img
+      *ngIf="kolekcija.istaknuta_slika"
+      [src]="kolekcija.istaknuta_slika"
+      alt="Istaknuta slika"
+      style="max-width: 160px; border-radius: 8px; display: block; margin: 8px 0;"
+    />
+
+    <hr />
+
+    <h3>Sadržaj kolekcije</h3>
+
+    <div *ngIf="!kolekcija.sadrzaj || kolekcija.sadrzaj.length === 0">
+      Nema sadržaja u ovoj kolekciji.
+    </div>
+
+    <ul
+      *ngIf="kolekcija.sadrzaj && kolekcija.sadrzaj.length > 0"
+      class="lista-kolekcija"
+    >
+      <li class="kolekcija" *ngFor="let s of kolekcija.sadrzaj">
+        <img
+          *ngIf="s.putanja"
+          [src]="s.putanja"
+          alt="Slika sadržaja"
+          style="max-width: 120px"
+        />
+
+        <h3>{{ s.naziv }}</h3>
+
+        <p *ngIf="s.autor">Autor: {{ s.autor }}</p>
+        <p *ngIf="s.tip_sadrzaja">Tip: {{ s.tip_sadrzaja }}</p>
+        <p *ngIf="s.izvor">Izvor: {{ s.izvor }}</p>
+
+        <p *ngIf="s.velicina !== undefined && s.velicina !== null">
+          Veličina: {{ s.velicina }} KB
+        </p>
+
+        <p *ngIf="s.datum_kreiranja">Datum: {{ s.datum_kreiranja }}</p>
+
+        <div *ngIf="!s.putanja" style="font-style: italic;">
+          Nema slike za ovaj sadržaj.
+        </div>
+      </li>
+    </ul>
+  </ng-container>
+</main>

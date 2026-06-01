@@ -1,0 +1,83 @@
+$crvena: #9b1c24;
+$border: #efc2c6;
+$sjena: 0 6px 16px rgba(0, 0, 0, 0.08);
+
+header {
+  background: $crvena;
+  color: #fff;
+  text-align: center;
+  padding: 14px;
+  font-weight: 700;
+}
+
+main {
+  max-width: 520px;
+  margin: 40px auto;
+  padding: 20px;
+  background: #fff;
+  border: 1px solid $border;
+  border-radius: 12px;
+  box-shadow: $sjena;
+}
+
+#poruka {
+  margin-bottom: 14px;
+  padding: 10px;
+  background: #fff5f6;
+  border: 1px solid $border;
+  border-radius: 8px;
+  color: $crvena;
+  font-size: 14px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  br {
+    display: none;
+  }
+}
+
+label {
+  font-size: 13px;
+  color: #444;
+}
+
+input[type='text'],
+input[type='email'],
+input[type='password'] {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid $border;
+  font-size: 14px;
+
+  &:focus {
+    outline: none;
+    border-color: $crvena;
+  }
+}
+
+input[type='submit'] {
+  margin-top: 10px;
+  padding: 10px;
+  background: $crvena;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+
+  &:hover {
+    background: darken($crvena, 6%);
+  }
+}
+
+footer {
+  margin-top: 20px;
+}
+
+body {
+  background: #faf6f7;
+}

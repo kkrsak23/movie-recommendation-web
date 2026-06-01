@@ -1,0 +1,87 @@
+<header>Filmovi pretraživanje</header>
+
+<main>
+  <br />
+
+  <label for="odaberiKolekciju">Odaberi kolekciju:</label>
+  <select id="odaberiKolekciju" [(ngModel)]="odabranaKolekcijaId">
+    <option [ngValue]="null">-- odaberi kolekciju --</option>
+    <option *ngFor="let k of kolekcije" [ngValue]="k.id_kolekcija">
+      {{ k.naziv }}
+    </option>
+  </select>
+
+  <br /><br />
+
+  Filter:
+  <input
+    type="text"
+    id="filter"
+    [(ngModel)]="filter"
+    (input)="onFilterChange()"
+    placeholder="Kljucne rijeci"
+  />
+  <small style="margin-left: 8px;">(min 3 znaka)</small>
+
+  <br /><br />
+
+  <div id="stranicenje" *ngIf="totalPages > 1">
+    <button (click)="dajFilmove(page - 1)" [disabled]="page <= 1">◀</button>
+
+    <button
+      *ngFor="let p of pagesToShow"
+      (click)="dajFilmove(p)"
+      [disabled]="p === page"
+    >
+      {{ p }}
+    </button>
+
+    <button (click)="dajFilmove(page + 1)" [disabled]="page >= totalPages">▶</button>
+  </div>
+
+  <br />
+
+  <div id="sadrzaj">
+    <table border="1" *ngIf="filmovi.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Jezik</th>
+          <th>Naslov</th>
+          <th>Original</th>
+          <th>Opis</th>
+          <th>Poster</th>
+          <th>Datum</th>
+          <th>Dodaj</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let f of filmovi">
+          <td>{{ f.id }}</td>
+          <td>{{ f.original_language }}</td>
+          <td>{{ f.title }}</td>
+          <td>{{ f.original_title }}</td>
+          <td>{{ f.overview }}</td>
+          <td>
+            <img
+              *ngIf="f.poster_path"
+              [src]="'https://image.tmdb.org/t/p/w600_and_h900_bestv2/' + f.poster_path"
+              width="100"
+            />
+          </td>
+          <td>{{ f.release_date }}</td>
+          <td>
+            <button (click)="dodajFilmUKolekciju(f.id)">Dodaj u kolekciju</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div *ngIf="filmovi.length === 0 && !poruka">
+      Nema rezultata (ili upiši barem 3 znaka za pretragu).
+    </div>
+  </div>
+</main>
+
+<footer></footer>

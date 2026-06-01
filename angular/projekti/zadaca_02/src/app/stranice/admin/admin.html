@@ -1,0 +1,75 @@
+<header>Admin Panel</header>
+
+<main>
+  <div *ngIf="poruka" id="poruka">{{ poruka }}</div>
+
+  <table border="1" *ngIf="korisnici.length > 0">
+    <thead>
+      <tr>
+        <th>Korisničko ime</th>
+        <th>Ime</th>
+        <th>Prezime</th>
+        <th>Email</th>
+        <th>Adresa</th>
+        <th>Grad</th>
+        <th>Poštanski broj</th>
+        <th>Uloga</th>
+        <th>Blokiran</th>
+        <th>Akcije</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr
+        *ngFor="let k of korisnici"
+        [style.color]="k.blokiran ? 'red' : null"
+      >
+        <td>{{ k.korime }}</td>
+        <td>{{ k.ime }}</td>
+        <td>{{ k.prezime }}</td>
+        <td>{{ k.email }}</td>
+        <td>{{ k.adresa || '-' }}</td>
+        <td>{{ k.grad || '-' }}</td>
+        <td>{{ k.postanski_broj || '-' }}</td>
+        <td class="uloga">{{ k.uloga }}</td>
+        <td class="blokiran">{{ k.blokiran ? 'DA' : 'NE' }}</td>
+
+        <td class="akcije">
+          <ng-container *ngIf="k.korime !== trenutniKorime; else bezAkcija">
+            <button
+              type="button"
+              *ngIf="k.uloga !== 3"
+              (click)="promijeniUlogu(k)"
+            >
+              Promijeni ulogu
+            </button>
+
+            <button
+              type="button"
+              *ngIf="!k.blokiran"
+              (click)="blokiraj(k)"
+            >
+              Blokiraj
+            </button>
+
+            <button
+              type="button"
+              *ngIf="k.blokiran"
+              (click)="odblokiraj(k)"
+            >
+              Odblokiraj
+            </button>
+          </ng-container>
+
+          <ng-template #bezAkcija></ng-template>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="korisnici.length === 0 && !poruka">
+    Nema korisnika za prikaz.
+  </div>
+</main>
+
+<footer></footer>

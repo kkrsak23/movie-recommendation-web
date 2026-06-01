@@ -1,0 +1,50 @@
+<header>Sadržaj kolekcije</header>
+
+<main>
+  <div *ngIf="ucitavanje">Učitavam kolekciju...</div>
+  <p *ngIf="!ucitavanje && poruka">{{ poruka }}</p>
+
+  <section id="upravljanje" *ngIf="!ucitavanje && kolekcija">
+    <h2>Upravljanje kolekcijom</h2>
+
+    <label>
+      <input type="checkbox" [(ngModel)]="javnaKolekcija" />
+      Kolekcija je javna
+    </label>
+
+    <button (click)="spremiJavnostKolekcije()">Spremi promjenu</button>
+  </section>
+
+  <hr />
+
+  <div *ngIf="ucitavanjeSadrzaja">Učitavam sadržaj...</div>
+  <p *ngIf="!ucitavanjeSadrzaja && porukaSadrzaj">{{ porukaSadrzaj }}</p>
+
+  <ul class="lista-sadrzaja" *ngIf="!ucitavanjeSadrzaja && !porukaSadrzaj">
+    <li *ngFor="let s of sadrzaji">
+      <img [src]="s.putanja" width="120" /><br />
+      <strong>{{ s.naziv }}</strong><br />
+      Autor: {{ s.autor }}<br />
+      Tip: {{ s.tip_sadrzaja }}<br />
+      Izvor: {{ s.izvor }}<br />
+      Veličina: {{ s.velicina }} KB<br />
+      Datum: {{ s.datum_kreiranja }}<br /><br />
+
+      <label>
+        Javno u kolekciji:
+        <input
+          type="checkbox"
+          [checked]="s.javno == 1"
+          (change)="spremiJavnostSadrzaja(s.id_sadrzaja, ($any($event.target).checked))"
+        />
+      </label>
+
+      <br />
+      <button (click)="postaviIstaknutu(s.id_sadrzaja)">Postavi kao istaknutu sliku</button>
+      <button (click)="obrisiSadrzaj(s.id_sadrzaja)" style="margin-left: 10px">Obriši</button>
+      <br /><br />
+    </li>
+  </ul>
+</main>
+
+<footer></footer>

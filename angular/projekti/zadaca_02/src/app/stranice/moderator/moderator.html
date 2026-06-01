@@ -1,0 +1,76 @@
+<header>Moderator Panel</header>
+
+<main>
+  <div *ngIf="poruka" id="poruka">{{ poruka }}</div>
+
+  <h2>Kreiraj novu kolekciju</h2>
+
+  <label>Naziv:</label><br />
+  <input type="text" [(ngModel)]="noviNaziv" /><br /><br />
+
+  <label>Opis:</label><br />
+  <input type="text" [(ngModel)]="noviOpis" /><br /><br />
+
+  <label>Javna:</label>
+  <input type="checkbox" [(ngModel)]="noviJavno" /><br /><br />
+
+  <button type="button" (click)="kreirajKolekciju()">Kreiraj kolekciju</button>
+
+  <hr />
+
+  <h2>Sve kolekcije</h2>
+
+  <table border="1">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Naziv</th>
+        <th>Opis</th>
+        <th>Javna</th>
+        <th>Kreator</th>
+        <th>Upravljanje</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let k of kolekcije">
+        <td>{{ k.id_kolekcija }}</td>
+        <td>{{ k.naziv }}</td>
+        <td>{{ k.opis || '-' }}</td>
+        <td>{{ jeJavno(k.javno) ? 'DA' : 'NE' }}</td>
+        <td>{{ k.kreator_id_korisnika }}</td>
+        <td>
+          <button type="button" (click)="odaberiKolekciju(k.id_kolekcija)">
+            Upravljaj
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <hr />
+
+  <h2>Dodaj korisnika u kolekciju</h2>
+  <p>Odabrana kolekcija: <strong>{{ odabranaKolekcijaId ?? 'nema' }}</strong></p>
+
+  <label>Odaberi korisnika:</label><br />
+  <select [(ngModel)]="odabraniKorisnikKorime">
+    <option value="">-- odaberi korisnika --</option>
+    <option *ngFor="let k of korisnici" [value]="k.korime">
+      {{ k.ime }} {{ k.prezime }} ({{ k.korime }})
+    </option>
+  </select>
+  <br /><br />
+
+  <button type="button" (click)="dodajKorisnika()">
+    Dodaj korisnika
+  </button>
+
+  <h3>Korisnici kolekcije:</h3>
+  <ul>
+    <li *ngFor="let k of korisniciKolekcije">
+      {{ k.id_korisnika }}: {{ k.ime }} {{ k.prezime }} ({{ k.korime }})
+    </li>
+  </ul>
+</main>
+
+<footer></footer>

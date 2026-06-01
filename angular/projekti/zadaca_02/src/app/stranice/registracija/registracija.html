@@ -1,0 +1,50 @@
+<header>Registracija</header>
+
+<main>
+  <div id="poruka" *ngIf="poruka">{{ poruka }}</div>
+
+  <form (ngSubmit)="registriraj()">
+    <br />
+
+    <label for="ime">Ime:</label>
+    <input type="text" id="ime" name="ime" [(ngModel)]="ime" />
+    <br />
+
+    <label for="prezime">Prezime:</label>
+    <input type="text" id="prezime" name="prezime" [(ngModel)]="prezime" />
+    <br />
+
+    <label for="email">E-mail:</label>
+    <input type="email" id="email" name="email" [(ngModel)]="email" />
+    <br />
+
+    <label for="korime">Korisničko ime:</label>
+    <input type="text" id="korime" name="korime" [(ngModel)]="korime" />
+    <br />
+
+    <label for="lozinka">Lozinka:</label>
+    <input type="password" id="lozinka" name="lozinka" [(ngModel)]="lozinka" />
+    <br />
+
+    <label for="grad">Grad:</label>
+    <input type="text" id="grad" name="grad" [(ngModel)]="grad" />
+    <br />
+
+    <label for="postanski_broj">Poštanski broj:</label>
+    <input
+      type="text"
+      id="postanski_broj"
+      name="postanski_broj"
+      [(ngModel)]="postanski_broj"
+    />
+    <br />
+
+    <label for="adresa">Adresa:</label>
+    <input type="text" id="adresa" name="adresa" [(ngModel)]="adresa" />
+    <br />
+
+    <input type="submit" value="Registriraj" />
+  </form>
+</main>
+
+<footer></footer>

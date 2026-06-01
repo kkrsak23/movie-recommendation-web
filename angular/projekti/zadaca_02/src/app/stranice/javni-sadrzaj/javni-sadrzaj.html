@@ -1,0 +1,83 @@
+<header>Javni sadržaj</header>
+
+<main>
+  <div id="poruka" *ngIf="poruka">{{ poruka }}</div>
+
+  <label for="filter">Pretraživanje po nazivu:</label>
+  <input
+    id="filter"
+    type="text"
+    [(ngModel)]="filter"
+    (input)="onFilterChange()"
+    placeholder="Upiši barem 3 znaka..."
+  />
+  <small style="margin-left: 8px;">(min 3 znaka)</small>
+
+  <hr />
+
+  <h3>Filtriranje</h3>
+
+  <div style="display:flex; gap:14px; flex-wrap: wrap; align-items: end;">
+    <div>
+      <label for="autor">Autor:</label><br />
+      <select id="autor" [(ngModel)]="odabraniAutor">
+        <option value="">-- odaberi autora --</option>
+        <option *ngFor="let a of autori" [value]="a">{{ a }}</option>
+      </select>
+    </div>
+
+    <div>
+      <label for="datumOd">Datum od:</label><br />
+      <input id="datumOd" type="date" [(ngModel)]="datumOd" />
+    </div>
+
+    <div>
+      <label for="datumDo">Datum do:</label><br />
+      <input id="datumDo" type="date" [(ngModel)]="datumDo" />
+    </div>
+
+    <div style="display:flex; gap:10px;">
+      <button type="button" (click)="filtriraj()">Filtriraj</button>
+      <button type="button" (click)="ocistiFiltere()">Očisti</button>
+    </div>
+  </div>
+
+  <div style="margin-top:10px; font-style: italic;">
+    Ako ništa nije odabrano, ne vraća se ništa.
+  </div>
+
+  <hr />
+
+  <div *ngIf="ucitavanje">Učitavanje...</div>
+
+  <div *ngIf="!ucitavanje && rezultat.length === 0 && !poruka">
+    Nema rezultata.
+  </div>
+
+  <ul *ngIf="!ucitavanje && rezultat.length > 0" class="lista-sadrzaja">
+    <li *ngFor="let s of rezultat" class="sadrzaj-item">
+      <div style="display:flex; gap:12px; align-items:flex-start;">
+        <img
+          *ngIf="s.slikaUrl"
+          [src]="s.slikaUrl"
+          alt="slika"
+          style="max-width:120px; border-radius:6px;"
+        />
+
+        <div>
+          <strong style="font-size: 20px;">{{ s.naziv }}</strong>
+
+          <div style="margin-top: 8px; line-height: 1.5;">
+            <div><b>Autor:</b> {{ s.autor || '-' }}</div>
+            <div><b>Tip:</b> {{ s.tip || '-' }}</div>
+            <div><b>Izvor:</b> {{ s.izvor || '-' }}</div>
+            <div><b>Veličina:</b> {{ s.velicinaKb ?? 0 }} KB</div>
+            <div><b>Datum:</b> {{ s.datum || '-' }}</div>
+          </div>
+        </div>
+      </div>
+    </li>
+  </ul>
+</main>
+
+<footer></footer>
